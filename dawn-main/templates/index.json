@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "wgb_hero": {
+      "type": "wgb-hero",
+      "settings": {
+        "subtitle": "Volume I — The Source",
+        "title": "ULTRA<br/>MODERN<br/><span style=\"color: #b8904e; font-style: italic;\">ORIGINS.</span>",
+        "description": "Redefining specialty coffee sourcing through a lens of absolute precision.",
+        "button_text": "Enter The Collection",
+        "scroll_text": "Scroll to explore",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "wgb_featured_collection": {
+      "type": "wgb-featured-collection",
+      "settings": {
+        "subtitle": "Curation 2024",
+        "title": "THE SELECTION.",
+        "button_text": "View All",
+        "product_limit": 6
+      }
+    },
+    "wgb_protocol": {
+      "type": "wgb-protocol",
+      "blocks": {
+        "step_1": {
+          "type": "feature",
+          "settings": {
+            "label": "CULTIVATION",
+            "title": "Ethical Estates",
+            "description": "Direct partnerships with high-altitude farms."
+          }
+        },
+        "step_2": {
+          "type": "feature",
+          "settings": {
+            "label": "REFINEMENT",
+            "title": "Pure Process",
+            "description": "Mastery of washed and natural methods."
+          }
+        },
+        "step_3": {
+          "type": "feature",
+          "settings": {
+            "label": "TRANSIT",
+            "title": "Climate Control",
+            "description": "State-of-the-art logistics preservation."
+          }
+        },
+        "step_4": {
+          "type": "feature",
+          "settings": {
+            "label": "DELIVERY",
+            "title": "Roaster Ready",
+            "description": "Vibrant acidity and peak freshness arrival."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "subtitle": "The Protocol",
+        "title": "CHAIN OF<br/>ESTEEM.",
+        "description": "A rigorous four-stage architecture ensuring the integrity of every green bean."
+      }
+    },
+    "wgb_wholesale": {
+      "type": "wgb-wholesale",
+      "settings": {
+        "subtitle": "Wholesale Architecture",
+        "title": "ELEVATE<br/>YOUR<br/>STOCK.",
+        "primary_button_text": "Request Dossier",
+        "secondary_button_text": "Member Login"
+      }
+    }
+  },
+  "order": [
+    "wgb_hero",
+    "wgb_featured_collection",
+    "wgb_protocol",
+    "wgb_wholesale"
+  ]
+}

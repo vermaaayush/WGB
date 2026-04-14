@@ -1,0 +1,114 @@
+<section class="h-screen w-full relative flex items-center overflow-hidden bg-[#1a1814]" style="min-height: 100vh; background-color: #1a1814; color: #f5f5f5;">
+    <div class="max-w-7xl mx-auto px-8 lg:px-24 w-full" style="max-width: 80rem; margin: 0 auto; padding: 0 2rem;">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 4rem; align-items: center;">
+            
+            <div class="lg:col-span-5" style="grid-column: span 5 / span 5;">
+                {% if section.settings.subtitle != blank %}
+                    <span style="color: #b8904e; letter-spacing: 0.5em; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; margin-bottom: 1.5rem; display: block;">
+                        {{ section.settings.subtitle | escape }}
+                    </span>
+                {% endif %}
+                
+                {% if section.settings.title != blank %}
+                    <h2 style="font-size: 4.5rem; line-height: 0.9; font-weight: 700; margin-bottom: 2.5rem; color: #fff;">
+                        {{ section.settings.title }}
+                    </h2>
+                {% endif %}
+                
+                {% if section.settings.description != blank %}
+                    <p style="color: #9ca3af; font-size: 1.125rem; font-weight: 300; line-height: 1.625; margin-bottom: 3rem;">
+                        {{ section.settings.description | escape }}
+                    </p>
+                {% endif %}
+            </div>
+            
+            <div class="lg:col-span-7 grid grid-cols-2 gap-8" style="grid-column: span 7 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem;">
+                {% for block in section.blocks %}
+                    <div style="padding: 2.5rem; border: 1px solid rgba(255,255,255,0.1); transition: border-color 0.3s ease; cursor: default;" 
+                         onmouseover="this.style.borderColor='#b8904e'" 
+                         onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'"
+                         {{ block.shopify_attributes }}>
+                        <span style="color: #b8904e; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 2rem;">
+                            {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {{ block.settings.label | escape | upcase }}
+                        </span>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: #fff;">
+                            {{ block.settings.title | escape }}
+                        </h4>
+                        <p style="font-size: 0.875rem; color: #6b7280; font-weight: 300;">
+                            {{ block.settings.description | escape }}
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "WGB Protocol",
+  "tag": "section",
+  "class": "custom-protocol-wgb",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The Protocol"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "CHAIN OF<br/>ESTEEM.",
+      "info": "Use HTML like <br/> for line breaks."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A rigorous four-stage architecture ensuring the integrity of every single green bean from elevation to extraction."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Protocol Step",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Step Category Label",
+          "default": "CULTIVATION"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Ethical Estates"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step Description",
+          "default": "Direct partnerships with high-altitude farms."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WGB Protocol Features",
+      "category": "World Green Beans",
+      "blocks": [
+        { "type": "feature", "settings": { "label": "CULTIVATION", "title": "Ethical Estates", "description": "Direct partnerships with high-altitude farms." } },
+        { "type": "feature", "settings": { "label": "REFINEMENT", "title": "Pure Process", "description": "Mastery of washed and natural methods." } },
+        { "type": "feature", "settings": { "label": "TRANSIT", "title": "Climate Control", "description": "State-of-the-art logistics preservation." } },
+        { "type": "feature", "settings": { "label": "DELIVERY", "title": "Roaster Ready", "description": "Vibrant acidity and peak freshness arrival." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

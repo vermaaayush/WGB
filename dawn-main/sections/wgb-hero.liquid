@@ -1,0 +1,47 @@
+{%- liquid
+  assign bg_image_url = 'https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?q=80&w=2070&auto=format&fit=crop'
+  if section.settings.background_image != blank
+    assign bg_image_url = section.settings.background_image | image_url: width: 2000
+  endif
+-%}
+<section class="h-screen w-full relative flex items-center overflow-hidden font-sans">
+    <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('{{ bg_image_url }}')"></div>
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-0 editorial-overlay"></div>
+    <div class="relative z-10 px-8 lg:px-24 max-w-7xl">
+        <span class="text-primary font-bold tracking-[0.5em] uppercase text-xs mb-8 block">{{ section.settings.subtitle | escape }}</span>
+        <h1 class="text-6xl md:text-8xl lg:text-[10rem] font-bold leading-[0.85] tracking-tighter mb-12 text-white">
+            {{ section.settings.title }}
+        </h1>
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+            <p class="max-w-md text-lg text-gray-300 font-light leading-relaxed">
+                {{ section.settings.description | escape }}
+            </p>
+            <div class="flex flex-col gap-4 mt-6">
+                <a class="bg-white text-black px-12 py-5 rounded-none text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-primary hover:text-white transition-all" href="{{ section.settings.button_link | default: '#featured' }}">
+                    {{ section.settings.button_text | escape }}
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-12 right-12 hidden md:flex flex-col items-end">
+        <span class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-4 rotate-90 origin-right translate-y-12">{{ section.settings.scroll_text | escape }}</span>
+        <div class="w-px h-24 bg-gradient-to-b from-transparent to-[#b8904e]"></div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "WGB Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background Image" },
+    { "type": "text", "id": "subtitle", "default": "Volume I — The Source" },
+    { "type": "html", "id": "title", "default": "ULTRA<br/>MODERN<br/><span class=\"text-primary italic\">ORIGINS.</span>" },
+    { "type": "textarea", "id": "description", "default": "Redefining specialty coffee sourcing through a lens of absolute precision and architectural transparency." },
+    { "type": "text", "id": "button_text", "default": "Enter The Collection" },
+    { "type": "url", "id": "button_link" },
+    { "type": "text", "id": "scroll_text", "default": "Scroll to explore" }
+  ]
+}
+{% endschema %}
